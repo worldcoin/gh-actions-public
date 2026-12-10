@@ -4,10 +4,66 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "daily"
     commit-message:
       prefix: "[github-actions] "
     groups:
-      "github-actions":
-        patterns:
-          - '*'
+      internal-actions:
+        patterns: ["worldcoin/*"]
+      public-actions-minor:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor"]
+      public-actions-patch:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["patch"]
+      public-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+    allow:
+      - dependency-name: "worldcoin/*"  # All update types for internal actions.
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+  - package-ecosystem: github-actions
+    directories:
+      - /cf-worker-config
+      - /relyance
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+    # Optional, recommended: avoid routine major-upgrade PRs for public actions.
+    # Major upgrades for security fixes are still allowed.
+    allow:
+      - dependency-name: "worldcoin/*"  # All update types for internal actions.
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "chore(github-actions)"
+    groups:
+      internal-actions:
+        patterns: ["worldcoin/*"]
+      public-actions-minor:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor"]
+      public-actions-patch:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["patch"]
+      public-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor", "patch"]
